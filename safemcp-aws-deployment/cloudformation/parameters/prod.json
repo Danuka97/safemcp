@@ -1,0 +1,15 @@
+{
+  "InstanceType": "t2.large",
+  "DesiredCount": 2,
+  "MaxCount": 5,
+  "MinCount": 1,
+  "VpcId": "vpc-xxxxxxxx",
+  "PublicSubnet1": "subnet-xxxxxxxx",
+  "PublicSubnet2": "subnet-xxxxxxxx",
+  "PrivateSubnet1": "subnet-xxxxxxxx",
+  "PrivateSubnet2": "subnet-xxxxxxxx",
+  "CognitoUserPoolId": "us-east-1_xxxxxxxx",
+  "CognitoIdentityPoolId": "us-east-1:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "ApiGatewayStage": "prod",
+  "LoadBalancerName": "prod-load-balancer"
+}

@@ -1,0 +1,90 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Lesson 2 - Learning Parameters for Reusable Templates'
+
+# ==========================================
+# PARAMETERS - Inputs you provide when deploying
+# ==========================================
+Parameters:
+  # Parameter 1: Environment Name
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:           # Only these values are allowed
+      - dev
+      - staging
+      - prod
+    Description: 'Environment name (dev, staging, or prod)'
+  
+  # Parameter 2: Your Name
+  YourName:
+    Type: String
+    Default: danukatheja
+    MinLength: 3
+    MaxLength: 20
+    Description: 'Your name for the bucket prefix'
+  
+  # Parameter 3: Enable Versioning?
+  EnableVersioning:
+    Type: String
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+    Description: 'Enable S3 versioning for this bucket?'
+
+# ==========================================
+# CONDITIONS - If/Then logic
+# ==========================================
+Conditions:
+  # This condition is TRUE only if EnableVersioning = 'true'
+  ShouldEnableVersioning: !Equals [!Ref EnableVersioning, 'true']
+
+# ==========================================
+# RESOURCES - What to create
+# ==========================================
+Resources:
+  MyConfigurableBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      # Use parameters to build the bucket name
+      BucketName: !Sub '${YourName}-${Environment}-bucket-${AWS::AccountId}'
+      
+      # Conditionally enable versioning
+      VersioningConfiguration:
+        Status: !If [ShouldEnableVersioning, Enabled, Suspended]
+      
+      # Use parameters in tags
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Owner
+          Value: !Ref YourName
+        - Key: Lesson
+          Value: '2'
+        - Key: ManagedBy
+          Value: CloudFormation
+
+# ==========================================
+# OUTPUTS - Show results
+# ==========================================
+Outputs:
+  BucketName:
+    Description: 'Name of the created bucket'
+    Value: !Ref MyConfigurableBucket
+    Export:
+      # Export allows other stacks to import this value
+      Name: !Sub '${Environment}-bucket-name'
+  
+  BucketArn:
+    Description: 'ARN of the bucket'
+    Value: !GetAtt MyConfigurableBucket.Arn
+    Export:
+      Name: !Sub '${Environment}-bucket-arn'
+  
+  VersioningEnabled:
+    Description: 'Is versioning enabled?'
+    Value: !Ref EnableVersioning
+  
+  FullConfiguration:
+    Description: 'Complete configuration used'
+    Value: !Sub 'Bucket: ${YourName}-${Environment}-bucket-${AWS::AccountId}, Versioning: ${EnableVersioning}'

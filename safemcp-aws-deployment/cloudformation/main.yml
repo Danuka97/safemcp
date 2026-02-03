@@ -1,0 +1,69 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Main CloudFormation template for deploying the SafeMCP application with AWS resources.
+
+Resources:
+  VPC:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "${TemplateBaseURL}/vpc.yml"
+      Parameters:
+        Environment: !Ref Environment
+
+  ECS:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "${TemplateBaseURL}/ecs.yml"
+      Parameters:
+        Environment: !Ref Environment
+
+  APIGateway:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "${TemplateBaseURL}/api-gateway.yml"
+      Parameters:
+        Environment: !Ref Environment
+
+  Cognito:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "${TemplateBaseURL}/cognito.yml"
+      Parameters:
+        Environment: !Ref Environment
+
+  LoadBalancer:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: !Sub "${TemplateBaseURL}/load-balancer.yml"
+      Parameters:
+        Environment: !Ref Environment
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+    Description: The environment for deployment (dev, staging, prod).
+
+Outputs:
+  VPCId:
+    Description: The ID of the created VPC
+    Value: !GetAtt VPC.Outputs.VPCId
+
+  ECSClusterName:
+    Description: The name of the ECS cluster
+    Value: !GetAtt ECS.Outputs.ClusterName
+
+  APIGatewayURL:
+    Description: The URL of the API Gateway
+    Value: !GetAtt APIGateway.Outputs.ApiGatewayURL
+
+  CognitoUserPoolId:
+    Description: The ID of the Cognito User Pool
+    Value: !GetAtt Cognito.Outputs.UserPoolId
+
+  LoadBalancerDNS:
+    Description: The DNS name of the Load Balancer
+    Value: !GetAtt LoadBalancer.Outputs.LoadBalancerDNS

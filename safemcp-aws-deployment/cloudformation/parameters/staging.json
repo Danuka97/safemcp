@@ -1,0 +1,14 @@
+{
+  "InstanceType": "t2.medium",
+  "DesiredCount": 2,
+  "VpcId": "vpc-xxxxxxxx",
+  "PublicSubnet1": "subnet-xxxxxxxx",
+  "PublicSubnet2": "subnet-xxxxxxxx",
+  "PrivateSubnet1": "subnet-xxxxxxxx",
+  "PrivateSubnet2": "subnet-xxxxxxxx",
+  "DatabaseInstanceType": "db.t2.micro",
+  "CognitoUserPoolName": "StagingUserPool",
+  "CognitoIdentityPoolName": "StagingIdentityPool",
+  "ApiGatewayStage": "staging",
+  "LoadBalancerName": "StagingLoadBalancer"
+}

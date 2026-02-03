@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'My First CloudFormation Template - Hello World'
+
+# This is where we define what AWS resources to create
+Resources:
+  
+  # MyFirstBucket is the "logical name" - you can call it anything
+  danukathejaFirstBucket:
+    Type: AWS::S3::Bucket  # This tells AWS: "Create an S3 bucket"
+    Properties:
+      # BucketName must be globally unique across ALL of AWS
+      # ${AWS::AccountId} makes it unique to your account
+      BucketName: !Sub 'my-first-cf-bucket-${AWS::AccountId}'
+      
+      Tags:
+        - Key: Purpose
+          Value: Learning CloudFormation
+        - Key: Lesson
+          Value: '1'
+        - Key: CreatedBy
+          Value: danukatheja
+
+# Outputs show you important information after deployment
+Outputs:
+  BucketName:
+    Description: 'The name of the S3 bucket we created'
+    Value: !Ref danukathejaFirstBucket
+
+  BucketDomainName:
+    Value: !GetAtt danukathejaFirstBucket.DomainName
+  
+  BucketArn:
+    Description: 'The ARN (Amazon Resource Name) of the bucket'
+    Value: !GetAtt danukathejaFirstBucket.Arn
